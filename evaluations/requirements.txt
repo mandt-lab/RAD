@@ -1,0 +1,8 @@
+# ADM evaluation suite (evaluator.py): FID, sFID, Inception Score, precision, recall.
+# Install on top of ../requirements.txt, or in a separate environment and point
+# scripts/generate.sh at it with EVAL_PYTHON=/path/to/python.
+tensorflow==2.16.1
+numpy==1.26.4
+scipy==1.15.2
+requests==2.32.3
+tqdm==4.67.1

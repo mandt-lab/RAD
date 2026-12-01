@@ -1,0 +1,26 @@
+name: RAD_FLOW            # selects the loss class and (by default) the SiT variant
+path_type: linear         # linear | cosine
+prediction: v             # only v-prediction is currently supported
+weighting: uniform
+proj_coeff: 0.5           # weight of the REPA projection loss
+proj_p: 0.0               # MeanFlow-style adaptive proj-loss weighting power (arXiv 2505.13447): sg(w)*err, w = 1/(err + proj_c)^p; 0 disables (exact no-op)
+proj_c: 1.0e-3            # small constant in the adaptive-weight denominator
+cfg_prob: 0.1             # label-drop probability for classifier-free guidance
+
+# RAD_v1-specific architecture options (passed to SiT_RAD_Flow)
+combine_scheme: add       # the control is added to every patch token
+sample_dist: normal       # RAD_FLOW only supports normal
+beta: 1.0                 # controls the variance of the policy)
+num_control_tokens: 1     # M: control tokens are compressed from (N, T, D) to (N, M, D); null keeps all
+
+# RAD_FLOW-specific: conditional affine-coupling flow on the policy noise
+# (identity map at init, so training starts exactly at the RAD_v1 Gaussian
+# policy; trained by maximum likelihood on the training-time controls)
+flow_coeff: 1.0           # weight of the flow NLL loss
+flow_depth: 4             # number of affine coupling layers
+flow_hidden: 512          # coupling conditioner MLP hidden width
+flow_ctx_dim: 256         # context dim for the shared h conditioning
+flow_type: affine         # affine coupling layers
+sigma_min: 1.0e-3         # clamp on beta*sigma_t when whitening the NLL targets
+
+coeff_tag: proj${loss.proj_coeff}_projp${loss.proj_p}_comb-${loss.combine_scheme}_M${loss.num_control_tokens}_beta${loss.beta}_sample_dist${loss.sample_dist}_flowc${loss.flow_coeff}_flowd${loss.flow_depth}  # loss part of exp_name

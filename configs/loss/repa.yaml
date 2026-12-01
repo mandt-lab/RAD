@@ -1,0 +1,9 @@
+name: REPA                # selects the loss class and (by default) the SiT variant
+path_type: linear         # linear | cosine
+prediction: v             # only v-prediction is currently supported
+weighting: uniform
+proj_coeff: 0.5           # weight of the REPA projection loss
+proj_p: 0.0               # MeanFlow-style adaptive proj-loss weighting power (arXiv 2505.13447): sg(w)*err, w = 1/(err + proj_c)^p; 0 disables (exact no-op)
+proj_c: 1.0e-3            # small constant in the adaptive-weight denominator
+cfg_prob: 0.1             # label-drop probability for classifier-free guidance
+coeff_tag: proj${loss.proj_coeff}_projp${loss.proj_p}  # loss part of exp_name (no cls loss in REPA)

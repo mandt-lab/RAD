@@ -1,0 +1,7 @@
+name: SiT-XL/2
+short_name: SiT-XL-2
+variant: ${loss.name}     # SiT subclass (REPA | REG | RAD_v1); follows the loss by default
+num_classes: 1000
+encoder_depth: 8
+fused_attn: true
+qk_norm: false

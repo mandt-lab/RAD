@@ -1,0 +1,50 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual environments
+.env
+.venv/
+env/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Experiment tracking / logs
+wandb/
+logs/
+*.log
+
+# OS files
+.DS_Store
+
+# Job logs
+*.err
+*.out
+
+# Data, experiment outputs and downloaded models
+/data/
+/exps/
+/pretrained_models/
+classify_image_graph_def.pb
+*.csv
+*.png
+!/assets/*.png

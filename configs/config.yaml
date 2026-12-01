@@ -1,0 +1,43 @@
+# Top-level training config. Compose an experiment by picking one option per
+# group (model/encoder/loss/data/loader/optim/logging) and overriding leaves as needed:
+#   python train.py model=sit-l-2 loss.proj_coeff=1.0 loader.batch_size=256
+defaults:
+  - model: sit-b-2
+  - encoder: dinov2-vit-b
+  - loss: rad_cn_mod_flow
+  - data: imagenet256
+  - loader: default
+  - optim: adamw
+  - logging: tensorboard
+  - override hydra/job_logging: none
+  - override hydra/hydra_logging: none
+  - _self_
+
+seed: 0
+
+# Auto-generated from the composed config; override with exp_name=... if needed.
+exp_name: ${loss.name}_${loss.path_type}-${encoder.short_name}-enc${model.encoder_depth}_model-${model.short_name}_${loss.coeff_tag}_pred-${loss.prediction}_weighting-${loss.weighting}_seed${seed}
+output_dir: exps          # root folder holding all experiment subfolders
+logging_dir: logs
+resume_step: 0            # resume from output_dir/exp_name/checkpoints/<step>.pt; -1 auto-resumes from the latest checkpoint; 0 trains from scratch
+
+training:
+  epochs: 1400
+  max_train_steps: 1000000
+  gradient_accumulation_steps: 1
+  mixed_precision: fp16   # no | fp16 | bf16
+  allow_tf32: true
+  checkpointing_steps: 10000
+  compile: true           # torch.compile (inductor) the model after DDP wrapping; false = eager
+  compile_mode: default   # inductor mode for every compiled region: default | reduce-overhead (CUDA graphs) | max-autotune
+  # Mode for the DDP-wrapped model only. reduce-overhead is riskiest there
+  # (dynamo's DDP optimizer splits the graph at bucket boundaries), so this can
+  # be pinned to default while the encoders/flow-NLL keep CUDA graphs.
+  compile_mode_model: ${training.compile_mode}
+  log_every: 50           # gather + log the training metrics every N steps (each log forces a host sync and an all-gather)
+
+# Directory/log management is handled by the training script itself.
+hydra:
+  run:
+    dir: .
+  output_subdir: null

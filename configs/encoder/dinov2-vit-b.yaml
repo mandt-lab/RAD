@@ -1,0 +1,2 @@
+enc_type: dinov2-vit-b    # passed to utils.load_encoders
+short_name: dinov2-b      # used in exp_name

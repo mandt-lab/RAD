@@ -1,0 +1,7 @@
+batch_size: 256           # global batch size, split across GPUs
+num_workers: 4
+shuffle: true
+pin_memory: true
+drop_last: true
+persistent_workers: true  # keep worker processes alive across epochs (needs num_workers > 0)
+prefetch_factor: 4        # batches prefetched per worker (needs num_workers > 0)

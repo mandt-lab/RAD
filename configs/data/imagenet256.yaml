@@ -1,0 +1,3 @@
+data_dir: data/imagenet_vae   # preprocessed ImageNet (see preprocessing/README.md)
+resolution: 256           # 256 | 512
+use_packed_latents: false # read latents from the packed latents.npy (pack_latents.py) instead of per-file .npy

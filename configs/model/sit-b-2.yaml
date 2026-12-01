@@ -1,0 +1,7 @@
+name: SiT-B/2             # key into models.sit.SiT_models (backbone size/patch)
+short_name: SiT-B-2       # filesystem-safe name used in exp_name
+variant: ${loss.name}     # SiT subclass (REPA | REG | RAD_v1); follows the loss by default
+num_classes: 1000
+encoder_depth: 4          # block index whose features are projected onto the encoder targets
+fused_attn: true
+qk_norm: false

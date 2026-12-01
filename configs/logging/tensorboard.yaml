@@ -1,0 +1,3 @@
+report_to: tensorboard
+wandb_project: RAD
+wandb_entity: null        # unused by the tensorboard tracker

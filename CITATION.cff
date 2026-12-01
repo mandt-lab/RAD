@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Representation-Augmented Diffusions"
+type: software
+authors:
+  - family-names: "Marouf Sofian"
+    given-names: "Farrin"
+  - family-names: "Pandey"
+    given-names: "Kushagra"
+  - family-names: "Mandt"
+    given-names: "Stephan"
+repository-code: "https://github.com/mandt-lab/RAD"
+url: "https://arxiv.org/abs/2611.38485"
+license: CC-BY-NC-SA-4.0
+preferred-citation:
+  type: article
+  title: "Representation-Augmented Diffusions"
+  authors:
+    - family-names: "Marouf Sofian"
+      given-names: "Farrin"
+    - family-names: "Pandey"
+      given-names: "Kushagra"
+    - family-names: "Mandt"
+      given-names: "Stephan"
+  journal: "arXiv preprint arXiv:2611.38485"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.38485"

@@ -1,0 +1,2 @@
+enc_type: siglip-vit-l    # SigLIP ViT-L/16 @256 (timm vit_large_patch16_siglip_256, HF hub auto-download); global token = attention-pooled head output
+short_name: siglip-l      # used in exp_name
